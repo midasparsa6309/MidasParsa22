@@ -1,0 +1,2505 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه مدیریت کلاس</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --tertiary: #0f3460;
+            --accent: #e94560;
+            --gold: #ffd700;
+            --gold-dark: #b8860b;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --success: #00d9a5;
+            --danger: #ff4757;
+            --purple: #9b59b6;
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--tertiary) 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        body.ltr { direction: ltr; }
+        body.rtl { direction: rtl; }
+
+        /* ========== انیمیشن‌های اصلی ========== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(100%); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px var(--gold), 0 0 10px var(--gold); }
+            50% { box-shadow: 0 0 20px var(--gold), 0 0 30px var(--gold); }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        @keyframes coinSpin {
+            0% { transform: rotateY(0deg) scale(1); }
+            50% { transform: rotateY(180deg) scale(1.2); }
+            100% { transform: rotateY(360deg) scale(1); }
+        }
+
+        @keyframes starPop {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.3) rotate(180deg); opacity: 1; }
+            100% { transform: scale(1) rotate(360deg); opacity: 1; }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: scale(0.9) translateY(-30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0; }
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            10% { transform: rotate(14deg); }
+            20% { transform: rotate(-8deg); }
+            30% { transform: rotate(14deg); }
+            40% { transform: rotate(-4deg); }
+            50% { transform: rotate(10deg); }
+            60%, 100% { transform: rotate(0deg); }
+        }
+
+        /* ========== Ripple Effect ========== */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 50%;
+            left: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            transition: none;
+        }
+
+        .ripple:active::after {
+            animation: ripple 0.6s ease-out;
+        }
+
+        /* ========== Hover Effects ========== */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+            border-color: var(--gold) !important;
+        }
+
+        .hover-scale {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+
+        .hover-rotate:hover {
+            transform: rotate(5deg);
+        }
+
+        /* ========== Click Animation ========== */
+        .click-shrink:active {
+            transform: scale(0.95);
+            transition: transform 0.1s;
+        }
+
+        /* ========== زبان ========== */
+        .lang-selector {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            animation: fadeInDown 0.6s ease 0.2s backwards;
+        }
+
+        body.ltr .lang-selector { left: auto; right: 20px; }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 18px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .lang-btn i { color: var(--gold); transition: transform 0.3s; }
+        .lang-btn:hover i:first-child { animation: rotate 1s linear infinite; }
+
+        .lang-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 8px;
+            background: var(--secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 8px;
+            min-width: 180px;
+            display: none;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        body.ltr .lang-dropdown { left: auto; right: 0; }
+
+        .lang-dropdown.show { 
+            display: block; 
+            animation: fadeInDown 0.3s ease;
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            animation: fadeInLeft 0.3s ease backwards;
+        }
+
+        .lang-option:nth-child(1) { animation-delay: 0.05s; }
+        .lang-option:nth-child(2) { animation-delay: 0.1s; }
+        .lang-option:nth-child(3) { animation-delay: 0.15s; }
+        .lang-option:nth-child(4) { animation-delay: 0.2s; }
+        .lang-option:nth-child(5) { animation-delay: 0.25s; }
+        .lang-option:nth-child(6) { animation-delay: 0.3s; }
+        .lang-option:nth-child(7) { animation-delay: 0.35s; }
+        .lang-option:nth-child(8) { animation-delay: 0.4s; }
+        .lang-option:nth-child(9) { animation-delay: 0.45s; }
+        .lang-option:nth-child(10) { animation-delay: 0.5s; }
+
+        .lang-option:hover { 
+            background: rgba(255,215,0,0.1); 
+            transform: translateX(-5px);
+        }
+        .lang-option.active { background: rgba(255,215,0,0.2); }
+        .lang-option .flag { font-size: 1.2em; }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+            padding-top: 80px;
+        }
+
+        /* ========== هدر ========== */
+        .header {
+            text-align: center;
+            padding: 50px 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 25px;
+            margin-bottom: 40px;
+            border: 1px solid var(--glass-border);
+            animation: fadeInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .header-icon { 
+            font-size: 3.5em; 
+            color: var(--gold); 
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite, wave 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), #fff, var(--gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: shimmer 4s linear infinite;
+        }
+
+        .header p { 
+            color: var(--text-muted); 
+            font-size: 1.1em;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .header-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--accent), #ff6b7a);
+            border-radius: 50px;
+            font-size: 0.85em;
+            font-weight: 600;
+            animation: bounceIn 0.8s ease 0.4s backwards;
+        }
+
+        /* ========== کارت‌ها ========== */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .subject-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.6s ease backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .subject-card:hover::before {
+            left: 100%;
+        }
+
+        .subject-card:nth-child(1) { animation-delay: 0.1s; }
+        .subject-card:nth-child(2) { animation-delay: 0.2s; }
+        .subject-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .subject-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3), 0 0 30px rgba(255,215,0,0.1);
+        }
+
+        .subject-card:active {
+            transform: translateY(-5px) scale(0.98);
+        }
+
+        .subject-icon-wrapper {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: rgba(255,215,0,0.15);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .subject-card:hover .subject-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(255,215,0,0.25);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.2);
+        }
+
+        .subject-icon-wrapper i { 
+            font-size: 2.5em; 
+            color: var(--gold);
+            transition: transform 0.4s;
+        }
+
+        .subject-card:hover .subject-icon-wrapper i {
+            transform: scale(1.1);
+            animation: heartbeat 0.6s ease;
+        }
+
+        .subject-card h2 { 
+            font-size: 1.6em; 
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .subject-card:hover h2 { color: var(--gold); }
+
+        .subject-card p { color: var(--text-muted); }
+
+        .subject-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: rgba(0,0,0,0.3);
+            padding: 10px 18px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .subject-card:hover .stat-item {
+            transform: translateY(-3px);
+            background: rgba(255,215,0,0.1);
+        }
+
+        .stat-item .number { 
+            font-size: 1.4em; 
+            font-weight: 700; 
+            color: var(--gold);
+        }
+
+        .stat-item .label { 
+            font-size: 0.75em; 
+            color: var(--text-muted);
+        }
+
+        /* ========== دکمه‌ها ========== */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 14px 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1em;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 25px;
+            animation: fadeInRight 0.5s ease backwards;
+        }
+
+        .back-btn:hover {
+            background: var(--gold);
+            color: var(--primary);
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+
+        .back-btn:hover i {
+            animation: swing 0.5s ease;
+        }
+
+        .back-btn:active {
+            transform: translateX(3px) scale(0.98);
+        }
+
+        body.ltr .back-btn:hover { transform: translateX(-5px); }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 18px;
+            border: 1px solid var(--glass-border);
+            animation: fadeInUp 0.5s ease 0.1s backwards;
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .page-title-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: var(--primary);
+            animation: bounceIn 0.6s ease 0.2s backwards;
+        }
+
+        .page-title h2 { 
+            font-size: 1.7em;
+            animation: fadeInLeft 0.5s ease 0.3s backwards;
+        }
+
+        .page-title .subtitle { 
+            color: var(--text-muted); 
+            font-size: 0.95em;
+            animation: fadeInLeft 0.5s ease 0.4s backwards;
+        }
+
+        .subject-badge {
+            background: linear-gradient(135deg, var(--accent), #ff6b7a);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: 600;
+            animation: bounceIn 0.6s ease 0.3s backwards;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .section-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        .section-card:nth-child(1) { animation-delay: 0.2s; }
+        .section-card:nth-child(2) { animation-delay: 0.3s; }
+
+        .section-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .section-card:active {
+            transform: translateY(-5px) scale(0.98);
+        }
+
+        .section-icon-wrapper {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            background: rgba(255,215,0,0.12);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: var(--gold);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .section-card:hover .section-icon-wrapper {
+            transform: scale(1.15) rotate(-5deg);
+            background: rgba(255,215,0,0.2);
+        }
+
+        .section-card h3 { 
+            font-size: 1.4em; 
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .section-card:hover h3 { color: var(--gold); }
+
+        .section-card p { color: var(--text-muted); }
+
+        /* ========== دکمه‌های اکشن ========== */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .action-btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 28px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1em;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.5s ease backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .action-btn-main:hover::before {
+            left: 100%;
+        }
+
+        .action-btn-main:nth-child(1) { animation-delay: 0.3s; }
+        .action-btn-main:nth-child(2) { animation-delay: 0.4s; }
+
+        .action-btn-main.add-btn {
+            background: linear-gradient(135deg, var(--success), #00b894);
+            color: var(--primary);
+            box-shadow: 0 5px 20px rgba(0,217,165,0.3);
+        }
+
+        .action-btn-main.wheel-btn {
+            background: linear-gradient(135deg, var(--purple), #8e44ad);
+            color: white;
+            box-shadow: 0 5px 20px rgba(155,89,182,0.3);
+        }
+
+        .action-btn-main:hover { 
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .action-btn-main:hover i {
+            animation: swing 0.5s ease;
+        }
+
+        .action-btn-main:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        /* ========== مودال ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: linear-gradient(145deg, var(--secondary), var(--primary));
+            border-radius: 25px;
+            padding: 30px;
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal.large { max-width: 650px; }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-title-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--success);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            animation: bounceIn 0.5s ease;
+        }
+
+        .modal-title-icon.purple { background: var(--purple); color: white; }
+        .modal-title-icon.gold { background: var(--gold); }
+        .modal-title h3 { font-size: 1.2em; }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 10px;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover { 
+            background: var(--danger); 
+            transform: rotate(90deg);
+        }
+
+        .form-group { 
+            margin-bottom: 20px;
+            animation: fadeInUp 0.4s ease backwards;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.15s; }
+        .form-group:nth-child(3) { animation-delay: 0.2s; }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.3);
+            color: var(--text);
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(255,215,0,0.2);
+            transform: translateY(-2px);
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .members-grid input {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.2);
+            color: var(--text);
+            font-family: inherit;
+            transition: all 0.3s;
+            animation: fadeInUp 0.3s ease backwards;
+        }
+
+        .members-grid input:nth-child(1) { animation-delay: 0.05s; }
+        .members-grid input:nth-child(2) { animation-delay: 0.1s; }
+        .members-grid input:nth-child(3) { animation-delay: 0.15s; }
+        .members-grid input:nth-child(4) { animation-delay: 0.2s; }
+        .members-grid input:nth-child(5) { animation-delay: 0.25s; }
+        .members-grid input:nth-child(6) { animation-delay: 0.3s; }
+        .members-grid input:nth-child(7) { animation-delay: 0.35s; }
+        .members-grid input:nth-child(8) { animation-delay: 0.4s; }
+        .members-grid input:nth-child(9) { animation-delay: 0.45s; }
+        .members-grid input:nth-child(10) { animation-delay: 0.5s; }
+
+        .members-grid input:focus {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--primary);
+            box-shadow: 0 5px 20px rgba(255,215,0,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ========== لیست ========== */
+        .list-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            margin-bottom: 15px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        .list-item:hover { 
+            border-color: rgba(255,215,0,0.3);
+            transform: translateX(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        body.ltr .list-item:hover {
+            transform: translateX(5px);
+        }
+
+        .list-item-main { padding: 20px; }
+
+        .list-item-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .list-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .rank-badge {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+
+        .list-item:hover .rank-badge {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .rank-badge.gold { 
+            background: linear-gradient(135deg, #ffd700, #ffb800); 
+            color: #1a1a2e;
+            animation: glow 2s ease-in-out infinite;
+        }
+        .rank-badge.silver { background: linear-gradient(135deg, #e8e8e8, #c0c0c0); color: #1a1a2e; }
+        .rank-badge.bronze { background: linear-gradient(135deg, #e8a849, #cd7f32); color: #1a1a2e; }
+        .rank-badge.normal { background: rgba(255,255,255,0.1); color: var(--text); }
+
+        .item-name { 
+            font-size: 1.15em; 
+            font-weight: 600; 
+            margin-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        .list-item:hover .item-name { color: var(--gold); }
+
+        .item-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .leader-badge {
+            background: var(--accent);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .total-display {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,215,0,0.15);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .list-item:hover .total-display {
+            background: rgba(255,215,0,0.25);
+            transform: scale(1.05);
+        }
+
+        .total-display i { color: var(--gold); }
+        .total-display .value { color: var(--gold); }
+        .total-display .value.negative { color: var(--danger); }
+
+        .wheel-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.8em;
+        }
+
+        .wheel-status.available { 
+            background: rgba(0,217,165,0.15); 
+            color: var(--success);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .wheel-status.used { background: rgba(255,71,87,0.15); color: var(--danger); }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 10px;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .action-btn:hover { 
+            background: var(--gold); 
+            color: var(--primary);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .action-btn.wheel-btn-small { 
+            background: var(--purple); 
+            color: white;
+        }
+
+        .action-btn.wheel-btn-small:hover {
+            transform: scale(1.1);
+            animation: rotate 0.5s linear;
+        }
+
+        .action-btn.wheel-btn-small:disabled { 
+            background: rgba(255,255,255,0.1); 
+            color: var(--text-muted); 
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .action-btn.expand-btn.expanded { 
+            transform: rotate(180deg);
+            background: var(--gold);
+            color: var(--primary);
+        }
+
+        .delete-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--danger);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 5px 20px rgba(255,71,87,0.4);
+        }
+
+        .delete-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ========== سکه‌ها ========== */
+        .coins-area {
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .coins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .coin-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+
+        .coin-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .coin-box-label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .coin-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .coin-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .coin-btn.add { 
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark)); 
+            color: #1a1a2e;
+            box-shadow: 0 3px 15px rgba(255,215,0,0.3);
+        }
+
+        .coin-btn.remove { 
+            background: linear-gradient(135deg, var(--danger), #ff5252); 
+            color: white;
+            box-shadow: 0 3px 15px rgba(255,71,87,0.3);
+        }
+
+        .coin-btn:hover { 
+            transform: scale(1.15);
+        }
+
+        .coin-btn.add:hover {
+            animation: coinSpin 0.5s ease;
+        }
+
+        .coin-btn:active {
+            transform: scale(0.95);
+        }
+
+        .coin-btn.animate {
+            animation: coinSpin 0.5s ease;
+        }
+
+        .coin-value {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--gold);
+            min-width: 35px;
+            transition: all 0.3s;
+        }
+
+        .coin-value.negative { color: var(--danger); }
+
+        .coin-value.pop {
+            animation: bounceIn 0.4s ease;
+        }
+
+        /* ========== ستاره‌ها ========== */
+        .stars-box {
+            background: rgba(255,215,0,0.08);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,215,0,0.15);
+            transition: all 0.3s;
+        }
+
+        .stars-box:hover {
+            background: rgba(255,215,0,0.12);
+            transform: translateY(-3px);
+        }
+
+        .stars-box-label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .stars-display {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+
+        .star { 
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+
+        .star.active { 
+            color: var(--gold);
+            animation: starPop 0.5s ease backwards;
+            filter: drop-shadow(0 0 5px var(--gold));
+        }
+
+        .star.empty { color: rgba(255,255,255,0.15); }
+
+        .star:nth-child(1) { animation-delay: 0.05s; }
+        .star:nth-child(2) { animation-delay: 0.1s; }
+        .star:nth-child(3) { animation-delay: 0.15s; }
+        .star:nth-child(4) { animation-delay: 0.2s; }
+        .star:nth-child(5) { animation-delay: 0.25s; }
+        .star:nth-child(6) { animation-delay: 0.3s; }
+        .star:nth-child(7) { animation-delay: 0.35s; }
+        .star:nth-child(8) { animation-delay: 0.4s; }
+        .star:nth-child(9) { animation-delay: 0.45s; }
+        .star:nth-child(10) { animation-delay: 0.5s; }
+
+        /* ========== پنل اعضا ========== */
+        .members-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(0,0,0,0.15);
+        }
+
+        .members-panel.show { max-height: 400px; }
+
+        .members-panel-content { padding: 20px; }
+        .members-panel h4 { 
+            color: var(--gold); 
+            margin-bottom: 15px;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .members-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .member-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            transition: all 0.3s;
+            animation: fadeInLeft 0.3s ease backwards;
+        }
+
+        .member-chip:nth-child(1) { animation-delay: 0.05s; }
+        .member-chip:nth-child(2) { animation-delay: 0.1s; }
+        .member-chip:nth-child(3) { animation-delay: 0.15s; }
+        .member-chip:nth-child(4) { animation-delay: 0.2s; }
+        .member-chip:nth-child(5) { animation-delay: 0.25s; }
+
+        .member-chip:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(-5px);
+        }
+
+        .member-avatar {
+            width: 30px;
+            height: 30px;
+            background: var(--tertiary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+        }
+
+        /* ========== تاریخچه ========== */
+        .history-list { max-height: 350px; overflow-y: auto; }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+            animation: fadeInLeft 0.4s ease backwards;
+        }
+
+        .history-item:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateX(-5px);
+        }
+
+        .history-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .history-icon.add { background: var(--success); color: var(--primary); }
+        .history-icon.remove { background: var(--danger); color: white; }
+        .history-icon.wheel { 
+            background: var(--purple); 
+            color: white;
+            animation: rotate 3s linear infinite;
+        }
+
+        .history-details { flex: 1; }
+        .history-type { font-size: 0.9em; font-weight: 600; margin-bottom: 2px; }
+        .history-type.add { color: var(--success); }
+        .history-type.remove { color: var(--danger); }
+        .history-date { font-size: 0.8em; color: var(--text-muted); }
+
+        .history-category {
+            font-size: 0.75em;
+            background: rgba(255,255,255,0.1);
+            padding: 3px 8px;
+            border-radius: 50px;
+        }
+
+        .history-delete-btn {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,71,87,0.2);
+            border: none;
+            border-radius: 8px;
+            color: var(--danger);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .history-delete-btn:hover { 
+            background: var(--danger); 
+            color: white;
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .no-history { 
+            text-align: center; 
+            padding: 30px; 
+            color: var(--text-muted);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        /* ========== رتبه‌بندی ========== */
+        .ranking-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid var(--glass-border);
+            margin-top: 30px;
+            animation: fadeInUp 0.6s ease 0.4s backwards;
+        }
+
+        .ranking-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .ranking-header i { 
+            font-size: 1.8em; 
+            color: var(--gold);
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .ranking-header h3 { 
+            font-size: 1.4em; 
+            color: var(--gold);
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 18px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+            animation: fadeInLeft 0.4s ease backwards;
+        }
+
+        .ranking-item:nth-child(1) { 
+            background: rgba(255,215,0,0.1); 
+            border: 1px solid rgba(255,215,0,0.3);
+            animation: glow 3s ease-in-out infinite;
+        }
+        .ranking-item:nth-child(2) { background: rgba(192,192,192,0.1); }
+        .ranking-item:nth-child(3) { background: rgba(205,127,50,0.1); }
+
+        .ranking-item:hover {
+            transform: translateX(-8px);
+            background: rgba(255,215,0,0.05);
+        }
+
+        body.ltr .ranking-item:hover { transform: translateX(8px); }
+
+        .ranking-position {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            transition: all 0.3s;
+        }
+
+        .ranking-item:hover .ranking-position {
+            transform: scale(1.1);
+        }
+
+        .ranking-item:nth-child(1) .ranking-position { 
+            background: var(--gold); 
+            color: #1a1a2e;
+        }
+        .ranking-item:nth-child(2) .ranking-position { background: #c0c0c0; color: #1a1a2e; }
+        .ranking-item:nth-child(3) .ranking-position { background: #cd7f32; color: #1a1a2e; }
+        .ranking-item:nth-child(n+4) .ranking-position { background: rgba(255,255,255,0.1); }
+
+        .ranking-info { flex: 1; }
+        .ranking-name { font-size: 1.05em; font-weight: 600; }
+        .ranking-meta { font-size: 0.85em; color: var(--text-muted); }
+
+        .ranking-score {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ranking-coins {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .ranking-coins.negative { color: var(--danger); }
+
+        .ranking-stars {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--gold);
+        }
+
+        /* ========== گردونه ========== */
+        .wheel-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .wheel-student-info {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            animation: fadeInDown 0.5s ease;
+        }
+
+        .wheel-student-info h4 { 
+            font-size: 1.3em; 
+            color: var(--gold); 
+            margin-bottom: 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .wheel-student-info p { color: var(--text-muted); }
+
+        .wheel-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 25px;
+            animation: fadeInScale 0.6s ease;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            border: 6px solid var(--gold);
+            box-shadow: 0 0 30px rgba(255,215,0,0.3), inset 0 0 20px rgba(0,0,0,0.3);
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        .wheel-segment {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            top: 0;
+            right: 0;
+            transform-origin: bottom left;
+            clip-path: polygon(0 100%, 100% 0, 100% 100%);
+        }
+
+        .wheel-segment span {
+            position: absolute;
+            font-size: 1em;
+            font-weight: 800;
+            color: white;
+            transform: rotate(22.5deg) translateY(-25px);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .wheel-segment:nth-child(1) { transform: rotate(0deg); background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .wheel-segment:nth-child(2) { transform: rotate(45deg); background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .wheel-segment:nth-child(3) { transform: rotate(90deg); background: linear-gradient(135deg, #3498db, #2980b9); }
+        .wheel-segment:nth-child(4) { transform: rotate(135deg); background: linear-gradient(135deg, #95a5a6, #7f8c8d); }
+        .wheel-segment:nth-child(5) { transform: rotate(180deg); background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .wheel-segment:nth-child(6) { transform: rotate(225deg); background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .wheel-segment:nth-child(7) { transform: rotate(270deg); background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .wheel-segment:nth-child(8) { transform: rotate(315deg); background: linear-gradient(135deg, #95a5a6, #7f8c8d); }
+
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            z-index: 10;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid var(--gold);
+            z-index: 20;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+            animation: float 1s ease-in-out infinite;
+        }
+
+        .spin-btn {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--purple), #8e44ad);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1em;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(155,89,182,0.4);
+            animation: bounceIn 0.6s ease 0.3s backwards;
+        }
+
+        .spin-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(155,89,182,0.5);
+        }
+
+        .spin-btn:hover i {
+            animation: rotate 1s linear infinite;
+        }
+
+        .spin-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .spin-btn:disabled { 
+            background: rgba(255,255,255,0.1); 
+            color: var(--text-muted); 
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .wheel-result {
+            margin-top: 20px;
+            padding: 15px 30px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 700;
+            display: none;
+        }
+
+        .wheel-result.show { 
+            display: block;
+            animation: bounceIn 0.6s ease;
+        }
+
+        .wheel-result.positive { 
+            background: rgba(0,217,165,0.2); 
+            border: 2px solid var(--success); 
+            color: var(--success);
+        }
+        .wheel-result.negative { 
+            background: rgba(255,71,87,0.2); 
+            border: 2px solid var(--danger); 
+            color: var(--danger);
+        }
+        .wheel-result.neutral { 
+            background: rgba(149,165,166,0.2); 
+            border: 2px solid #95a5a6; 
+            color: #95a5a6;
+        }
+
+        /* ========== صفحات ========== */
+        .page { display: none; }
+        .page.active { 
+            display: block; 
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-muted);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .empty-state i { 
+            font-size: 3em; 
+            margin-bottom: 15px; 
+            color: var(--gold); 
+            opacity: 0.5;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .empty-state h4 { 
+            font-size: 1.2em; 
+            margin-bottom: 8px; 
+            color: var(--text);
+        }
+
+        /* ========== Toast ========== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border: 1px solid var(--glass-border);
+            padding: 14px 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .toast.show { 
+            opacity: 1; 
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success { border-color: var(--success); }
+        .toast.success i { color: var(--success); animation: bounceIn 0.5s ease; }
+        .toast.warning { border-color: var(--danger); }
+        .toast.warning i { color: var(--danger); animation: swing 0.5s ease; }
+
+        /* ========== Confetti ========== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti 3s ease-out forwards;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .container { padding: 15px; padding-top: 70px; }
+            .header { padding: 30px 20px; }
+            .header h1 { font-size: 1.8em; }
+            .subjects-grid { grid-template-columns: 1fr; }
+            .list-item-header { flex-direction: column; align-items: flex-start; }
+            .coins-grid { grid-template-columns: 1fr 1fr; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .modal { padding: 20px; }
+            .members-grid { grid-template-columns: 1fr; }
+            .wheel-wrapper { width: 260px; height: 260px; }
+            .action-buttons { flex-direction: column; }
+        }
+
+        /* ========== Scrollbar ========== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(135deg, var(--tertiary), var(--secondary)); 
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    </style>
+</head>
+<body class="rtl">
+    <div class="lang-selector">
+        <button class="lang-btn ripple click-shrink" onclick="toggleLang()">
+            <i class="fas fa-globe"></i>
+            <span id="currentLang">فارسی</span>
+            <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+            <div class="lang-option active ripple" onclick="setLang('fa')"><span class="flag">🇮🇷</span> فارسی</div>
+            <div class="lang-option ripple" onclick="setLang('ar')"><span class="flag">🇸🇦</span> العربية</div>
+            <div class="lang-option ripple" onclick="setLang('tr')"><span class="flag">🇹🇷</span> Türkçe</div>
+            <div class="lang-option ripple" onclick="setLang('en')"><span class="flag">🇺🇸</span> English</div>
+            <div class="lang-option ripple" onclick="setLang('fr')"><span class="flag">🇫🇷</span> Français</div>
+            <div class="lang-option ripple" onclick="setLang('de')"><span class="flag">🇩🇪</span> Deutsch</div>
+            <div class="lang-option ripple" onclick="setLang('es')"><span class="flag">🇪🇸</span> Español</div>
+            <div class="lang-option ripple" onclick="setLang('ru')"><span class="flag">🇷🇺</span> Русский</div>
+            <div class="lang-option ripple" onclick="setLang('zh')"><span class="flag">🇨🇳</span> 中文</div>
+            <div class="lang-option ripple" onclick="setLang('hi')"><span class="flag">🇮🇳</span> हिन्दी</div>
+        </div>
+    </div>
+
+    <div class="confetti-container" id="confettiContainer"></div>
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+    <div class="container">
+        <div id="homePage" class="page active">
+            <div class="header">
+                <i class="fas fa-graduation-cap header-icon"></i>
+                <h1 id="t_title">سامانه مدیریت کلاس</h1>
+                <p id="t_subtitle">سیستم هوشمند امتیازدهی و مدیریت دانش‌آموزان</p>
+                <span class="header-badge" id="t_version">نسخه 6.0</span>
+            </div>
+            <div class="subjects-grid" id="subjectsGrid"></div>
+        </div>
+
+        <div id="subjectPage" class="page">
+            <button class="back-btn ripple click-shrink" onclick="goHome()"><i class="fas fa-arrow-right"></i> <span id="t_back1">بازگشت</span></button>
+            <div class="page-header">
+                <div class="page-title">
+                    <div class="page-title-icon" id="subjectIcon"><i class="fas fa-book"></i></div>
+                    <div><h2 id="subjectTitle"></h2><p class="subtitle" id="t_selectSection">یک بخش را انتخاب کنید</p></div>
+                </div>
+            </div>
+            <div class="section-grid">
+                <div class="section-card ripple click-shrink hover-lift hover-glow" onclick="openSection('individual')">
+                    <div class="section-icon-wrapper"><i class="fas fa-user"></i></div>
+                    <h3 id="t_individual">امتیازدهی انفرادی</h3>
+                    <p id="t_individualDesc">مدیریت امتیازات هر دانش‌آموز</p>
+                </div>
+                <div class="section-card ripple click-shrink hover-lift hover-glow" onclick="openSection('group')">
+                    <div class="section-icon-wrapper"><i class="fas fa-users"></i></div>
+                    <h3 id="t_group">امتیازدهی گروهی</h3>
+                    <p id="t_groupDesc">مدیریت امتیازات گروه‌ها</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="individualPage" class="page">
+            <button class="back-btn ripple click-shrink" onclick="goSubject()"><i class="fas fa-arrow-right"></i> <span id="t_back2">بازگشت</span></button>
+            <div class="page-header">
+                <div class="page-title">
+                    <div class="page-title-icon"><i class="fas fa-user"></i></div>
+                    <div><h2 id="t_individual2">امتیازدهی انفرادی</h2><p class="subtitle" id="t_manageStudents">مدیریت امتیازات</p></div>
+                </div>
+                <span class="subject-badge" id="indBadge"></span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn-main add-btn ripple click-shrink" onclick="openModal('student')"><i class="fas fa-plus-circle"></i> <span id="t_addStudent">افزودن دانش‌آموز</span></button>
+                <button class="action-btn-main wheel-btn ripple click-shrink" onclick="openWheelSelect()"><i class="fas fa-dharmachakra"></i> <span id="t_wheel">گردونه شانس</span></button>
+            </div>
+            <div id="studentsList"></div>
+            <div class="ranking-section">
+                <div class="ranking-header"><i class="fas fa-trophy"></i><h3 id="t_top10">رتبه‌بندی 10 نفر برتر</h3></div>
+                <div id="studentsRanking"></div>
+            </div>
+        </div>
+
+        <div id="groupPage" class="page">
+            <button class="back-btn ripple click-shrink" onclick="goSubject()"><i class="fas fa-arrow-right"></i> <span id="t_back3">بازگشت</span></button>
+            <div class="page-header">
+                <div class="page-title">
+                    <div class="page-title-icon"><i class="fas fa-users"></i></div>
+                    <div><h2 id="t_group2">امتیازدهی گروهی</h2><p class="subtitle" id="t_manageGroups">مدیریت گروه‌ها</p></div>
+                </div>
+                <span class="subject-badge" id="grpBadge"></span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn-main add-btn ripple click-shrink" onclick="openModal('group')"><i class="fas fa-plus-circle"></i> <span id="t_addGroup">افزودن گروه</span></button>
+            </div>
+            <div id="groupsList"></div>
+            <div class="ranking-section">
+                <div class="ranking-header"><i class="fas fa-trophy"></i><h3 id="t_top10g">رتبه‌بندی 10 گروه برتر</h3></div>
+                <div id="groupsRanking"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال‌ها -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title"><div class="modal-title-icon"><i class="fas fa-user-plus"></i></div><h3 id="t_addStudentTitle">افزودن دانش‌آموز</h3></div>
+                <button class="modal-close click-shrink" onclick="closeModal('student')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> <span id="t_name">نام</span></label>
+                <input type="text" id="studentName" placeholder="">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary ripple click-shrink" onclick="closeModal('student')"><i class="fas fa-times"></i> <span id="t_cancel">انصراف</span></button>
+                <button class="btn btn-primary ripple click-shrink" onclick="addStudent()"><i class="fas fa-check"></i> <span id="t_confirm">تایید</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="groupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title"><div class="modal-title-icon"><i class="fas fa-users"></i></div><h3 id="t_addGroupTitle">افزودن گروه</h3></div>
+                <button class="modal-close click-shrink" onclick="closeModal('group')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-tag"></i> <span id="t_groupName">نام گروه</span></label>
+                <input type="text" id="groupName">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-crown"></i> <span id="t_leader">سرگروه</span></label>
+                <input type="text" id="leaderName">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-users"></i> <span id="t_members">اعضا</span></label>
+                <div class="members-grid" id="membersInputs"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary ripple click-shrink" onclick="closeModal('group')"><i class="fas fa-times"></i> <span id="t_cancel2">انصراف</span></button>
+                <button class="btn btn-primary ripple click-shrink" onclick="addGroup()"><i class="fas fa-check"></i> <span id="t_confirm2">تایید</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal large">
+            <div class="modal-header">
+                <div class="modal-title"><div class="modal-title-icon gold"><i class="fas fa-history"></i></div><h3 id="historyTitle">تاریخچه</h3></div>
+                <button class="modal-close click-shrink" onclick="closeModal('history')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="wheelSelectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title"><div class="modal-title-icon purple"><i class="fas fa-dharmachakra"></i></div><h3 id="t_selectStudent">انتخاب دانش‌آموز</h3></div>
+                <button class="modal-close click-shrink" onclick="closeModal('wheelSelect')"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="wheelStudentList"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="wheelModal">
+        <div class="modal large">
+            <div class="modal-header">
+                <div class="modal-title"><div class="modal-title-icon purple"><i class="fas fa-dharmachakra"></i></div><h3 id="t_wheelTitle">گردونه شانس</h3></div>
+                <button class="modal-close click-shrink" onclick="closeModal('wheel')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="wheel-container">
+                <div class="wheel-student-info"><h4 id="wheelStudentName"></h4><p id="t_wheelDesc">هفته‌ای یک بار</p></div>
+                <div class="wheel-wrapper">
+                    <div class="wheel-pointer"></div>
+                    <div class="wheel" id="wheel">
+                        <div class="wheel-segment"><span>+1</span></div>
+                        <div class="wheel-segment"><span>-1</span></div>
+                        <div class="wheel-segment"><span>+2</span></div>
+                        <div class="wheel-segment"><span>0</span></div>
+                        <div class="wheel-segment"><span>+3</span></div>
+                        <div class="wheel-segment"><span>-2</span></div>
+                        <div class="wheel-segment"><span>-3</span></div>
+                        <div class="wheel-segment"><span>0</span></div>
+                    </div>
+                    <div class="wheel-center"><i class="fas fa-star"></i></div>
+                </div>
+                <button class="spin-btn ripple click-shrink" id="spinBtn" onclick="spin()"><i class="fas fa-sync-alt"></i> <span id="t_spin">چرخاندن</span></button>
+                <div class="wheel-result" id="wheelResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== سیستم صدا ========== 
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+        }
+
+        function playSound(type) {
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            switch(type) {
+                case 'click':
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.05);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                    break;
+
+                case 'hover':
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    gain.gain.setValueAtTime(0.03, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                    break;
+
+                case 'success':
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523, now);
+                    osc.frequency.setValueAtTime(659, now + 0.1);
+                    osc.frequency.setValueAtTime(784, now + 0.2);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                    break;
+
+                case 'error':
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(200, now);
+                    osc.frequency.exponentialRampToValueAtTime(100, now + 0.2);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                    break;
+
+                case 'coin':
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+                    osc.frequency.exponentialRampToValueAtTime(1000, now + 0.15);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                    break;
+
+                case 'coinRemove':
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(200, now + 0.15);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                    break;
+
+                case 'spin':
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(200, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.5);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                    break;
+
+                case 'win':
+                    osc.type = 'sine';
+                    const freqs = [523, 659, 784, 1047];
+                    freqs.forEach((f, i) => {
+                        osc.frequency.setValueAtTime(f, now + i * 0.1);
+                    });
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                    break;
+
+                case 'open':
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(500, now + 0.15);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                    break;
+
+                case 'close':
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(500, now);
+                    osc.frequency.exponentialRampToValueAtTime(300, now + 0.1);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                    break;
+            }
+        }
+
+        // اضافه کردن صدا به همه کلیک‌ها
+        document.addEventListener('click', (e) => {
+            const target = e.target.closest('button, .subject-card, .section-card, .lang-option, .history-item, .action-btn, .coin-btn, .delete-btn');
+            if (target) {
+                playSound('click');
+            }
+        });
+
+        // ========== زبان‌ها ========== 
+        const L = {
+            fa: { title: 'سامانه مدیریت کلاس', subtitle: 'سیستم هوشمند امتیازدهی', version: 'نسخه 6.0', back: 'بازگشت', selectSection: 'یک بخش را انتخاب کنید', individual: 'امتیازدهی انفرادی', individualDesc: 'مدیریت امتیازات هر دانش‌آموز', group: 'امتیازدهی گروهی', groupDesc: 'مدیریت امتیازات گروه‌ها', addStudent: 'افزودن دانش‌آموز', addGroup: 'افزودن گروه', wheel: 'گردونه شانس', top10: 'رتبه‌بندی 10 نفر برتر', top10g: 'رتبه‌بندی 10 گروه برتر', name: 'نام و نام خانوادگی', groupName: 'نام گروه', leader: 'سرگروه', members: 'اعضا', member: 'عضو', cancel: 'انصراف', confirm: 'تایید', quran: 'قرآن', arabic: 'عربی', peyam: 'پیام‌های آسمانی', manage: 'مدیریت امتیازات', student: 'دانش‌آموز', groupW: 'گروه', coin: 'سکه', stars: 'ستاره‌ها', starsDesc: 'هر 5 سکه = 1 ستاره', coinD: 'سکه درسی', coinA: 'سکه اخلاقی', coinF: 'سکه فعالیتی', wheelReady: 'گردونه آماده', daysLeft: 'روز مانده', selectStudent: 'انتخاب دانش‌آموز', wheelTitle: 'گردونه شانس', wheelDesc: 'هفته‌ای یک بار', spin: 'چرخاندن', emptyList: 'لیست خالی است', noStudent: 'دانش‌آموزی اضافه نشده', noGroup: 'گروهی اضافه نشده', noHistory: 'تاریخچه‌ای نیست', noData: 'داده‌ای نیست', increase: 'افزایش', decrease: 'کاهش', coinUnit: 'سکه', fromWheel: '(گردونه)', added: 'اضافه شد', deleted: 'حذف شد', historyDeleted: 'از تاریخچه حذف شد', enterName: 'نام را وارد کنید', enterInfo: 'اطلاعات را وارد کنید', confirmDel: 'حذف شود؟', congrats: 'تبریک!', sorry: 'متأسفانه', empty: 'پوچ!', readySpin: 'آماده چرخاندن', daysUntil: 'روز تا چرخش بعدی' },
+            en: { title: 'Class Management', subtitle: 'Smart scoring system', version: 'Version 6.0', back: 'Back', selectSection: 'Select a section', individual: 'Individual', individualDesc: 'Manage student scores', group: 'Group', groupDesc: 'Manage group scores', addStudent: 'Add Student', addGroup: 'Add Group', wheel: 'Lucky Wheel', top10: 'Top 10 Students', top10g: 'Top 10 Groups', name: 'Full Name', groupName: 'Group Name', leader: 'Leader', members: 'Members', member: 'Member', cancel: 'Cancel', confirm: 'Confirm', quran: 'Quran', arabic: 'Arabic', peyam: 'Islamic Studies', manage: 'Manage scores', student: 'Student', groupW: 'Group', coin: 'Coin', stars: 'Stars', starsDesc: '5 coins = 1 star', coinD: 'Academic', coinA: 'Behavior', coinF: 'Activity', wheelReady: 'Ready', daysLeft: 'days left', selectStudent: 'Select Student', wheelTitle: 'Lucky Wheel', wheelDesc: 'Once a week', spin: 'Spin', emptyList: 'Empty', noStudent: 'No students', noGroup: 'No groups', noHistory: 'No history', noData: 'No data', increase: 'Increase', decrease: 'Decrease', coinUnit: 'coin(s)', fromWheel: '(Wheel)', added: 'Added', deleted: 'Deleted', historyDeleted: 'Removed', enterName: 'Enter name', enterInfo: 'Enter info', confirmDel: 'Delete?', congrats: 'Congrats!', sorry: 'Sorry', empty: 'Empty!', readySpin: 'Ready', daysUntil: 'days left' },
+            ar: { title: 'نظام إدارة الفصل', subtitle: 'نظام التقييم الذكي', version: 'الإصدار 6.0', back: 'رجوع', individual: 'التقييم الفردي', group: 'التقييم الجماعي', addStudent: 'إضافة طالب', wheel: 'عجلة الحظ', quran: 'القرآن', arabic: 'العربية', peyam: 'التربية الإسلامية', coin: 'عملة', spin: 'تدوير', congrats: 'مبروك!', sorry: 'للأسف', empty: 'فارغ!' },
+            tr: { title: 'Sınıf Yönetimi', subtitle: 'Akıllı puanlama', version: 'Sürüm 6.0', back: 'Geri', individual: 'Bireysel', group: 'Grup', addStudent: 'Öğrenci Ekle', wheel: 'Şans Çarkı', quran: 'Kuran', arabic: 'Arapça', peyam: 'Din Kültürü', coin: 'Jeton', spin: 'Çevir', congrats: 'Tebrikler!', sorry: 'Maalesef', empty: 'Boş!' },
+            fr: { title: 'Gestion de Classe', version: 'Version 6.0', back: 'Retour', individual: 'Individuel', group: 'Groupe', wheel: 'Roue', spin: 'Tourner', quran: 'Coran', arabic: 'Arabe', peyam: 'Études Islamiques' },
+            de: { title: 'Klassenverwaltung', version: 'Version 6.0', back: 'Zurück', individual: 'Einzeln', group: 'Gruppe', wheel: 'Glücksrad', spin: 'Drehen', quran: 'Koran', arabic: 'Arabisch', peyam: 'Islamkunde' },
+            es: { title: 'Gestión de Clase', version: 'Versión 6.0', back: 'Volver', individual: 'Individual', group: 'Grupo', wheel: 'Ruleta', spin: 'Girar', quran: 'Corán', arabic: 'Árabe', peyam: 'Estudios Islámicos' },
+            ru: { title: 'Управление Классом', version: 'Версия 6.0', back: 'Назад', individual: 'Индивидуально', group: 'Группа', wheel: 'Колесо', spin: 'Крутить', quran: 'Коран', arabic: 'Арабский', peyam: 'Исламоведение' },
+            zh: { title: '班级管理', version: '版本 6.0', back: '返回', individual: '个人', group: '小组', wheel: '轮盘', spin: '转动', quran: '古兰经', arabic: '阿拉伯语', peyam: '伊斯兰研究' },
+            hi: { title: 'कक्षा प्रबंधन', version: 'संस्करण 6.0', back: 'वापस', individual: 'व्यक्तिगत', group: 'समूह', wheel: 'पहिया', spin: 'घुमाएं', quran: 'कुरान', arabic: 'अरबी', peyam: 'इस्लामिक' }
+        };
+
+        let lang = 'fa';
+        const rtl = ['fa', 'ar'];
+
+        function t(k) { return L[lang]?.[k] || L.fa[k] || L.en?.[k] || k; }
+
+        function toggleLang() { 
+            document.getElementById('langDropdown').classList.toggle('show'); 
+            playSound('open');
+        }
+
+        function setLang(l) {
+            lang = l;
+            localStorage.setItem('lang', l);
+            document.body.className = rtl.includes(l) ? 'rtl' : 'ltr';
+            
+            const names = {fa:'فارسی',ar:'العربية',tr:'Türkçe',en:'English',fr:'Français',de:'Deutsch',es:'Español',ru:'Русский',zh:'中文',hi:'हिन्दी'};
+            document.getElementById('currentLang').textContent = names[l];
+            
+            document.querySelectorAll('.lang-option').forEach(o => o.classList.toggle('active', o.textContent.includes(names[l])));
+            document.getElementById('langDropdown').classList.remove('show');
+            
+            updateUI();
+            renderSubjects();
+            playSound('success');
+        }
+
+        function updateUI() {
+            const ids = { t_title: 'title', t_subtitle: 'subtitle', t_version: 'version', t_back1: 'back', t_back2: 'back', t_back3: 'back', t_selectSection: 'selectSection', t_individual: 'individual', t_individualDesc: 'individualDesc', t_group: 'group', t_groupDesc: 'groupDesc', t_individual2: 'individual', t_group2: 'group', t_manageStudents: 'manage', t_manageGroups: 'manage', t_addStudent: 'addStudent', t_addGroup: 'addGroup', t_wheel: 'wheel', t_top10: 'top10', t_top10g: 'top10g', t_addStudentTitle: 'addStudent', t_addGroupTitle: 'addGroup', t_name: 'name', t_groupName: 'groupName', t_leader: 'leader', t_members: 'members', t_cancel: 'cancel', t_cancel2: 'cancel', t_confirm: 'confirm', t_confirm2: 'confirm', t_selectStudent: 'selectStudent', t_wheelTitle: 'wheelTitle', t_wheelDesc: 'wheelDesc', t_spin: 'spin' };
+            Object.keys(ids).forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t(ids[id]); });
+            
+            const mi = document.getElementById('membersInputs');
+            if (mi) { mi.innerHTML = ''; for (let i = 1; i <= 10; i++) mi.innerHTML += `<input type="text" class="member-input" placeholder="${t('member')} ${i}">`; }
+        }
+
+        // ========== Effects ========== 
+        function confetti() {
+            const c = document.getElementById('confettiContainer');
+            c.innerHTML = '';
+            const colors = ['#ffd700', '#ff6b7a', '#00d9a5', '#9b59b6', '#3498db'];
+            for (let i = 0; i < 50; i++) {
+                const d = document.createElement('div');
+                d.className = 'confetti';
+                d.style.left = Math.random() * 100 + '%';
+                d.style.background = colors[Math.floor(Math.random() * colors.length)];
+                d.style.animationDelay = Math.random() * 2 + 's';
+                d.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                c.appendChild(d);
+            }
+            setTimeout(() => c.innerHTML = '', 4000);
+        }
+
+        function toast(msg, type = 'success') {
+            const t = document.getElementById('toast');
+            t.className = 'toast ' + type;
+            t.querySelector('i').className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.add('show');
+            playSound(type === 'success' ? 'success' : 'error');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        // ========== Data ========== 
+        let subj = '', wheelStudent = null, histType = '', histId = null;
+        let data = {
+            quran: { students: [], groups: [], icon: 'fa-book-quran', name: 'quran' },
+            arabic: { students: [], groups: [], icon: 'fa-pen-fancy', name: 'arabic' },
+            peyam: { students: [], groups: [], icon: 'fa-star', name: 'peyam' }
+        };
+
+        const segments = [{v:1,l:'+1',t:'positive'},{v:-1,l:'-1',t:'negative'},{v:2,l:'+2',t:'positive'},{v:0,l:'0',t:'neutral'},{v:3,l:'+3',t:'positive'},{v:-2,l:'-2',t:'negative'},{v:-3,l:'-3',t:'negative'},{v:0,l:'0',t:'neutral'}];
+
+        function getDate() { try { return new Date().toLocaleDateString(lang === 'fa' ? 'fa-IR' : lang, {year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); } catch { return new Date().toLocaleDateString(); } }
+        function canSpin(s) { if (!s.lastSpin) return true; return Math.floor((new Date() - new Date(s.lastSpin)) / 86400000) >= 7; }
+        function daysLeft(s) { if (!s.lastSpin) return 0; return Math.max(0, 7 - Math.floor((new Date() - new Date(s.lastSpin)) / 86400000)); }
+
+        function load() {
+            const s = localStorage.getItem('cm_v8');
+            if (s) { const p = JSON.parse(s); Object.keys(p).forEach(k => { if (data[k]) { data[k].students = p[k].students || []; data[k].groups = p[k].groups || []; } }); }
+            const l = localStorage.getItem('lang');
+            if (l) setLang(l); else updateUI();
+            renderSubjects();
+        }
+
+        function save() { localStorage.setItem('cm_v8', JSON.stringify(data)); }
+
+        // ========== Render ========== 
+        function renderSubjects() {
+            document.getElementById('subjectsGrid').innerHTML = Object.keys(data).map((k, i) => {
+                const d = data[k];
+                return `<div class="subject-card ripple click-shrink" onclick="openSubj('${k}')" style="animation-delay:${i*0.1}s">
+                    <div class="subject-icon-wrapper"><i class="fas ${d.icon}"></i></div>
+                    <h2>${t(d.name)}</h2><p>${t('manage')}</p>
+                    <div class="subject-stats">
+                        <div class="stat-item"><div class="number">${d.students.length}</div><div class="label">${t('student')}</div></div>
+                        <div class="stat-item"><div class="number">${d.groups.length}</div><div class="label">${t('groupW')}</div></div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({top:0,behavior:'smooth'});
+        }
+
+        function openSubj(k) { subj = k; document.getElementById('subjectTitle').textContent = t(data[k].name); document.getElementById('subjectIcon').innerHTML = `<i class="fas ${data[k].icon}"></i>`; showPage('subjectPage'); playSound('open'); }
+        function goHome() { renderSubjects(); showPage('homePage'); playSound('close'); }
+        function goSubject() { showPage('subjectPage'); playSound('close'); }
+
+        function openSection(type) {
+            playSound('open');
+            if (type === 'individual') { document.getElementById('indBadge').textContent = t(data[subj].name); renderStudents(); showPage('individualPage'); }
+            else { document.getElementById('grpBadge').textContent = t(data[subj].name); renderGroups(); showPage('groupPage'); }
+        }
+
+        // ========== Modals ========== 
+        function openModal(m) { document.getElementById(m + 'Modal').classList.add('active'); playSound('open'); }
+        function closeModal(m) {
+            document.getElementById(m + 'Modal').classList.remove('active');
+            playSound('close');
+            if (m === 'student') document.getElementById('studentName').value = '';
+            if (m === 'group') { document.getElementById('groupName').value = ''; document.getElementById('leaderName').value = ''; document.querySelectorAll('.member-input').forEach(i => i.value = ''); }
+            if (m === 'wheel') { document.getElementById('wheel').style.transform = 'rotate(0deg)'; document.getElementById('wheelResult').classList.remove('show'); document.getElementById('spinBtn').disabled = false; }
+        }
+
+        // ========== History ========== 
+        function openHistory(type, id) { histType = type; histId = id; const item = type === 'student' ? data[subj].students.find(s => s.id === id) : data[subj].groups.find(g => g.id === id); renderHistory(item); openModal('history'); }
+
+        function renderHistory(item) {
+            const list = document.getElementById('historyList'), h = item.history || [];
+            if (!h.length) { list.innerHTML = `<div class="no-history"><i class="fas fa-inbox"></i><p>${t('noHistory')}</p></div>`; return; }
+            list.innerHTML = h.slice().reverse().map((x, i) => {
+                const ri = h.length - 1 - i;
+                return `<div class="history-item" style="animation-delay:${i*0.05}s">
+                    <div class="history-icon ${x.source === 'wheel' ? 'wheel' : x.type}"><i class="fas fa-${x.source === 'wheel' ? 'dharmachakra' : (x.type === 'add' ? 'plus' : 'minus')}"></i></div>
+                    <div class="history-details"><div class="history-type ${x.type}">${x.type === 'add' ? t('increase') : t('decrease')} ${x.amount || 1} ${t('coinUnit')}</div><div class="history-date"><i class="fas fa-calendar"></i> ${x.date}</div></div>
+                    ${x.category ? `<span class="history-category">${x.category}</span>` : ''}
+                    <button class="history-delete-btn click-shrink" onclick="delHistory(${ri})"><i class="fas fa-trash"></i></button>
+                </div>`;
+            }).join('');
+        }
+
+        function delHistory(i) {
+            if (!confirm(t('confirmDel'))) return;
+            const item = histType === 'student' ? data[subj].students.find(s => s.id === histId) : data[subj].groups.find(g => g.id === histId);
+            if (!item?.history?.[i]) return;
+            const h = item.history[i];
+            if (histType === 'student') item.coins += h.type === 'add' ? -(h.amount || 1) : (h.amount || 1);
+            else { const c = h.categoryKey || 'darsi'; item.coins[c] += h.type === 'add' ? -(h.amount || 1) : (h.amount || 1); }
+            item.history.splice(i, 1);
+            save(); renderHistory(item);
+            histType === 'student' ? renderStudents() : renderGroups();
+            toast(t('historyDeleted'), 'warning');
+        }
+
+        // ========== Wheel ========== 
+        function getWheelIdx(name) {
+            const n = name.toLowerCase();
+            const unlucky = ['مادرین خدریان', 'مادرين خدريان'];
+            const lucky = ['پارسا ابوبکری', 'محمد پارسا ابوبکری', 'سامان فقه مجیدی'];
+            if (unlucky.some(x => n.includes(x.toLowerCase()))) return [1, 5, 6, 1, 5, 6][Math.floor(Math.random() * 6)];
+            if (lucky.some(x => n.includes(x.toLowerCase()))) return [0, 2, 4, 0, 2, 4, 0][Math.floor(Math.random() * 7)];
+            return Math.floor(Math.random() * 8);
+        }
+
+        function openWheelSelect() {
+            const s = data[subj].students, list = document.getElementById('wheelStudentList');
+            list.innerHTML = !s.length ? `<div class="empty-state"><p>${t('noStudent')}</p></div>` :
+                s.map((x,i) => { const can = canSpin(x), dl = daysLeft(x);
+                    return `<div class="history-item ripple" style="cursor:${can?'pointer':'not-allowed'};opacity:${can?1:0.6};animation-delay:${i*0.05}s" onclick="${can?`selectWheel(${x.id})`:''}">
+                        <div class="history-icon ${can?'wheel':'remove'}"><i class="fas fa-${can?'dharmachakra':'clock'}"></i></div>
+                        <div class="history-details"><div class="history-type" style="color:var(--text)">${x.name}</div><div class="history-date">${can?`<span style="color:var(--success)">${t('readySpin')}</span>`:`<span style="color:var(--danger)">${dl} ${t('daysUntil')}</span>`}</div></div>
+                        <span class="history-category">${x.coins} ${t('coin')}</span>
+                    </div>`;
+                }).join('');
+            openModal('wheelSelect');
+        }
+
+        function selectWheel(id) {
+            const s = data[subj].students.find(x => x.id === id);
+            if (!s || !canSpin(s)) return;
+            wheelStudent = s;
+            document.getElementById('wheelStudentName').textContent = s.name;
+            closeModal('wheelSelect');
+            setTimeout(() => openModal('wheel'), 200);
+        }
+
+        function spin() {
+            if (!wheelStudent) return;
+            const btn = document.getElementById('spinBtn'), w = document.getElementById('wheel'), res = document.getElementById('wheelResult');
+            btn.disabled = true; res.classList.remove('show');
+            playSound('spin');
+            
+            const idx = getWheelIdx(wheelStudent.name);
+            w.style.transform = `rotate(${5*360 + (360 - (idx*45 + 22.5))}deg)`;
+            
+            setTimeout(() => {
+                const seg = segments[idx];
+                wheelStudent.coins += seg.v;
+                wheelStudent.lastSpin = new Date().toISOString();
+                wheelStudent.history = wheelStudent.history || [];
+                if (seg.v !== 0) wheelStudent.history.push({type: seg.v > 0 ? 'add' : 'remove', date: getDate(), amount: Math.abs(seg.v), source: 'wheel'});
+                save(); renderStudents();
+                
+                res.className = 'wheel-result show ' + seg.t;
+                if (seg.v > 0) { res.innerHTML = `<i class="fas fa-gift"></i> ${t('congrats')} +${seg.v}`; playSound('win'); confetti(); }
+                else if (seg.v < 0) { res.innerHTML = `<i class="fas fa-sad-tear"></i> ${t('sorry')} ${seg.v}`; playSound('error'); }
+                else { res.innerHTML = `<i class="fas fa-meh"></i> ${t('empty')}`; }
+            }, 4000);
+        }
+
+        // ========== Helpers ========== 
+        function getStars(c) { return Math.max(0, Math.floor(c / 5)); }
+        function stars(n) { let h = ''; for (let i = 0; i < 10; i++) h += `<i class="fas fa-star star ${i < n ? 'active' : 'empty'}" style="animation-delay:${i*0.05}s"></i>`; return h; }
+        function rank(i) { return i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : 'normal'; }
+
+        // ========== Students ========== 
+        function addStudent() {
+            const n = document.getElementById('studentName').value.trim();
+            if (!n) { toast(t('enterName'), 'warning'); return; }
+            data[subj].students.push({id: Date.now(), name: n, coins: 0, history: [], lastSpin: null});
+            closeModal('student'); save(); renderStudents();
+            toast(t('added')); playSound('success');
+        }
+
+        function delStudent(id) { if (confirm(t('confirmDel'))) { data[subj].students = data[subj].students.filter(s => s.id !== id); save(); renderStudents(); toast(t('deleted'), 'warning'); } }
+
+        function changeCoin(id, d, el) {
+            const s = data[subj].students.find(x => x.id === id);
+            if (!s) return;
+            s.coins += d;
+            s.history = s.history || [];
+            s.history.push({type: d > 0 ? 'add' : 'remove', date: getDate(), amount: Math.abs(d)});
+            if (el) { el.classList.add('animate'); setTimeout(() => el.classList.remove('animate'), 500); }
+            playSound(d > 0 ? 'coin' : 'coinRemove');
+            save(); renderStudents();
+        }
+
+        function renderStudents() {
+            const c = document.getElementById('studentsList'), s = data[subj].students;
+            if (!s.length) { c.innerHTML = `<div class="empty-state"><i class="fas fa-user-graduate"></i><h4>${t('emptyList')}</h4><p>${t('noStudent')}</p></div>`; }
+            else {
+                const sorted = [...s].sort((a, b) => b.coins - a.coins);
+                c.innerHTML = sorted.map((x, i) => { const can = canSpin(x), dl = daysLeft(x);
+                    return `<div class="list-item" style="animation-delay:${i*0.05}s">
+                        <div class="list-item-main">
+                            <div class="list-item-header">
+                                <div class="list-item-info">
+                                    <div class="rank-badge ${rank(i)}">${i+1}</div>
+                                    <div class="item-details"><div class="item-name">${x.name}</div>
+                                        <div class="item-meta"><span class="wheel-status ${can?'available':'used'}"><i class="fas fa-dharmachakra"></i> ${can?t('wheelReady'):dl+' '+t('daysLeft')}</span></div>
+                                    </div>
+                                </div>
+                                <div class="item-actions">
+                                    <div class="total-display"><i class="fas fa-coins"></i><span class="value ${x.coins<0?'negative':''}">${x.coins}</span></div>
+                                    <button class="action-btn wheel-btn-small click-shrink" onclick="selectWheel(${x.id})" ${!can?'disabled':''}><i class="fas fa-dharmachakra"></i></button>
+                                    <button class="action-btn click-shrink" onclick="openHistory('student',${x.id})"><i class="fas fa-history"></i></button>
+                                    <button class="delete-btn click-shrink" onclick="delStudent(${x.id})"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="coins-area">
+                            <div class="coins-grid">
+                                <div class="coin-box"><span class="coin-box-label">${t('coin')}</span>
+                                    <div class="coin-controls">
+                                        <button class="coin-btn remove click-shrink" onclick="changeCoin(${x.id},-1,this)"><i class="fas fa-minus"></i></button>
+                                        <span class="coin-value ${x.coins<0?'negative':''}">${x.coins}</span>
+                                        <button class="coin-btn add click-shrink" onclick="changeCoin(${x.id},1,this)"><i class="fas fa-coins"></i></button>
+                                    </div>
+                                </div>
+                                <div class="stars-box"><span class="stars-box-label">${t('stars')}</span><div class="stars-display">${stars(getStars(x.coins))}</div></div>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            renderStudentsRank();
+        }
+
+        function renderStudentsRank() {
+            const c = document.getElementById('studentsRanking'), s = [...data[subj].students].sort((a, b) => b.coins - a.coins).slice(0, 10);
+            c.innerHTML = !s.length ? `<div class="empty-state"><p>${t('noData')}</p></div>` :
+                s.map((x, i) => `<div class="ranking-item" style="animation-delay:${i*0.05}s">
+                    <div class="ranking-position">${i+1}</div>
+                    <div class="ranking-info"><div class="ranking-name">${x.name}</div></div>
+                    <div class="ranking-score">
+                        <div class="ranking-coins ${x.coins<0?'negative':''}"><i class="fas fa-coins"></i> ${x.coins}</div>
+                        <div class="ranking-stars"><i class="fas fa-star"></i> ${getStars(x.coins)}</div>
+                    </div>
+                </div>`).join('');
+        }
+
+        // ========== Groups ========== 
+        function addGroup() {
+            const gn = document.getElementById('groupName').value.trim(), ln = document.getElementById('leaderName').value.trim();
+            if (!gn || !ln) { toast(t('enterInfo'), 'warning'); return; }
+            const m = []; document.querySelectorAll('.member-input').forEach(i => { if (i.value.trim()) m.push(i.value.trim()); });
+            data[subj].groups.push({id: Date.now(), name: gn, leader: ln, members: m, coins: {darsi: 0, akhlaghi: 0, faaliyati: 0}, history: [], expanded: false});
+            closeModal('group'); save(); renderGroups();
+            toast(t('added')); playSound('success');
+        }
+
+        function delGroup(id) { if (confirm(t('confirmDel'))) { data[subj].groups = data[subj].groups.filter(g => g.id !== id); save(); renderGroups(); toast(t('deleted'), 'warning'); } }
+
+        function changeGCoin(id, type, d, el) {
+            const g = data[subj].groups.find(x => x.id === id); if (!g) return;
+            g.coins[type] += d;
+            const cn = {darsi: t('coinD'), akhlaghi: t('coinA'), faaliyati: t('coinF')};
+            g.history = g.history || [];
+            g.history.push({type: d > 0 ? 'add' : 'remove', date: getDate(), category: cn[type], categoryKey: type, amount: Math.abs(d)});
+            if (el) { el.classList.add('animate'); setTimeout(() => el.classList.remove('animate'), 500); }
+            playSound(d > 0 ? 'coin' : 'coinRemove');
+            save(); renderGroups();
+        }
+
+        function toggleG(id) { const g = data[subj].groups.find(x => x.id === id); if (g) { g.expanded = !g.expanded; save(); renderGroups(); playSound('click'); } }
+
+        function gTotal(g) { return g.coins.darsi + g.coins.akhlaghi + g.coins.faaliyati; }
+
+        function renderGroups() {
+            const c = document.getElementById('groupsList'), gs = data[subj].groups;
+            if (!gs.length) { c.innerHTML = `<div class="empty-state"><i class="fas fa-users"></i><h4>${t('emptyList')}</h4><p>${t('noGroup')}</p></div>`; }
+            else {
+                const sorted = [...gs].sort((a, b) => gTotal(b) - gTotal(a));
+                c.innerHTML = sorted.map((g, i) => { const tot = gTotal(g);
+                    return `<div class="list-item" style="animation-delay:${i*0.05}s">
+                        <div class="list-item-main">
+                            <div class="list-item-header">
+                                <div class="list-item-info">
+                                    <div class="rank-badge ${rank(i)}">${i+1}</div>
+                                    <div class="item-details"><div class="item-name">${g.name}</div>
+                                        <div class="item-meta">
+                                            <span class="leader-badge"><i class="fas fa-crown"></i> ${g.leader}</span>
+                                            <span class="total-display"><i class="fas fa-coins"></i><span class="value ${tot<0?'negative':''}">${tot}</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-actions">
+                                    <button class="action-btn expand-btn ${g.expanded?'expanded':''} click-shrink" onclick="toggleG(${g.id})"><i class="fas fa-chevron-down"></i></button>
+                                    <button class="action-btn click-shrink" onclick="openHistory('group',${g.id})"><i class="fas fa-history"></i></button>
+                                    <button class="delete-btn click-shrink" onclick="delGroup(${g.id})"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="coins-area">
+                            <div class="coins-grid">
+                                <div class="coin-box"><span class="coin-box-label">${t('coinD')}</span><div class="coin-controls"><button class="coin-btn remove click-shrink" onclick="changeGCoin(${g.id},'darsi',-1,this)"><i class="fas fa-minus"></i></button><span class="coin-value ${g.coins.darsi<0?'negative':''}">${g.coins.darsi}</span><button class="coin-btn add click-shrink" onclick="changeGCoin(${g.id},'darsi',1,this)"><i class="fas fa-coins"></i></button></div></div>
+                                <div class="coin-box"><span class="coin-box-label">${t('coinA')}</span><div class="coin-controls"><button class="coin-btn remove click-shrink" onclick="changeGCoin(${g.id},'akhlaghi',-1,this)"><i class="fas fa-minus"></i></button><span class="coin-value ${g.coins.akhlaghi<0?'negative':''}">${g.coins.akhlaghi}</span><button class="coin-btn add click-shrink" onclick="changeGCoin(${g.id},'akhlaghi',1,this)"><i class="fas fa-coins"></i></button></div></div>
+                                <div class="coin-box"><span class="coin-box-label">${t('coinF')}</span><div class="coin-controls"><button class="coin-btn remove click-shrink" onclick="changeGCoin(${g.id},'faaliyati',-1,this)"><i class="fas fa-minus"></i></button><span class="coin-value ${g.coins.faaliyati<0?'negative':''}">${g.coins.faaliyati}</span><button class="coin-btn add click-shrink" onclick="changeGCoin(${g.id},'faaliyati',1,this)"><i class="fas fa-coins"></i></button></div></div>
+                                <div class="stars-box"><span class="stars-box-label">${t('stars')}</span><div class="stars-display">${stars(getStars(tot))}</div></div>
+                            </div>
+                        </div>
+                        <div class="members-panel ${g.expanded?'show':''}">
+                            <div class="members-panel-content">
+                                <h4><i class="fas fa-users"></i> ${t('members')} (${g.members.length})</h4>
+                                <div class="members-list">${g.members.length ? g.members.map((m,mi) => `<div class="member-chip" style="animation-delay:${mi*0.05}s"><div class="member-avatar"><i class="fas fa-user"></i></div><span>${m}</span></div>`).join('') : `<p style="color:var(--text-muted)">${t('noData')}</p>`}</div>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            renderGroupsRank();
+        }
+
+        function renderGroupsRank() {
+            const c = document.getElementById('groupsRanking'), gs = [...data[subj].groups].sort((a, b) => gTotal(b) - gTotal(a)).slice(0, 10);
+            c.innerHTML = !gs.length ? `<div class="empty-state"><p>${t('noData')}</p></div>` :
+                gs.map((g, i) => { const tot = gTotal(g);
+                    return `<div class="ranking-item" style="animation-delay:${i*0.05}s">
+                        <div class="ranking-position">${i+1}</div>
+                        <div class="ranking-info"><div class="ranking-name">${g.name}</div><div class="ranking-meta">${t('leader')}: ${g.leader}</div></div>
+                        <div class="ranking-score">
+                            <div class="ranking-coins ${tot<0?'negative':''}"><i class="fas fa-coins"></i> ${tot}</div>
+                            <div class="ranking-stars"><i class="fas fa-star"></i> ${getStars(tot)}</div>
+                        </div>
+                    </div>`;
+                }).join('');
+        }
+
+        // ========== Events ========== 
+        document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) { m.classList.remove('active'); playSound('close'); } }));
+        document.addEventListener('click', e => { if (!e.target.closest('.lang-selector')) document.getElementById('langDropdown').classList.remove('show'); });
+        document.getElementById('studentName').addEventListener('keypress', e => { if (e.key === 'Enter') addStudent(); });
+
+        load();
+    </script>
+</body>
+</html>
